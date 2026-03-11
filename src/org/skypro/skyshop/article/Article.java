@@ -7,6 +7,12 @@ public  class Article implements Searchable {
     private final String textArticle;
 
     public Article(String nameArticle, String textArticle) {
+        if (nameArticle == null || nameArticle.isBlank()) {
+            throw new IllegalArgumentException("Название статьи не может быть null или пустым");
+        }
+        if (textArticle == null || textArticle.isBlank()) {
+            throw new IllegalArgumentException("Текст статьи не может быть null или пустым");
+        }
         this.nameArticle = nameArticle;
         this.textArticle = textArticle;
     }
