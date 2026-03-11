@@ -1,44 +1,28 @@
 package org.skypro.skyshop.product;
+import java.util.*;
 
 public class ProductBasket {
-    private final Product[] products = new Product[5];
-
-    public void add(Product product) {
-        boolean added = false;
-        for (int i = 0; i < products.length; i++) {
-            if (products[i] == null) {
-                products[i] = product;
-                added = true;
-                break;
-            }
-        }
-        if (!added) {
-            System.out.println("Невозможно добавить продукт");
-        }
-    }
+    List<Product> products = new ArrayList<>();
 
     public int getTotalPrice() {
         int total = 0;
-        for (int i = 0; i < products.length; i++) {
-            if (products[i] != null) {
-                total += products[i].getPrice();
-            }
+        for (Product p : products) {
+            total += p.getPrice();
         }
         return total;
     }
+
 
     public void print() {
         boolean hasProducts = false;
         int specialCount = 0;
 
-        for (int i = 0; i < products.length; i++) {
-            if (products[i] != null) {
-                System.out.println(products[i].toString());
-                if (products[i].isSpecial()) {
-                    specialCount++;
-                }
-                hasProducts = true;
+        for (Product p : products) {
+            System.out.println(p.toString());
+            if (p.isSpecial()) {
+                specialCount++;
             }
+            hasProducts = true;
         }
 
         if (!hasProducts) {
@@ -50,8 +34,8 @@ public class ProductBasket {
     }
 
     public boolean contains(String name) {
-        for (int i = 0; i < products.length; i++) {
-            if (products[i] != null && products[i].getName().equals(name)) {
+        for (Product p : products) {
+            if (p.getName().equals(name)) {
                 return true;
             }
         }
@@ -59,8 +43,22 @@ public class ProductBasket {
     }
 
     public void clear() {
-        for (int i = 0; i < products.length; i++) {
-            products[i] = null;
-        }
+        products.clear();
     }
-}
+
+    public List<Product> removeByName(String name) {
+        List<Product> removed = new ArrayList<>();
+        Iterator<Product> iterator = products.iterator();
+        while (iterator.hasNext()) {
+            Product p = iterator.next();
+            if (p.getName().equals(name)) {
+                removed.add(p);
+                iterator.remove();
+            }
+        }
+        return removed;
+    }
+    public void addProduct(Product product) {
+        products.add(product);  // ← ВСЁ!
+    }
+    }

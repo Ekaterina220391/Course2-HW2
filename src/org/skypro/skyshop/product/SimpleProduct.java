@@ -1,11 +1,11 @@
 package org.skypro.skyshop.product;
 
 
-public class SimpleProduct extends Product {
+ class SimpleProduct extends Product {
     private final int price;
 
     public SimpleProduct(String name, int price) {
-        super(name);
+        super(name);  // ← Вызываем конструктор родителя!
         this.price = price;
     }
 
@@ -21,7 +21,6 @@ public class SimpleProduct extends Product {
 
     @Override
     public String toString() {
-        return getName() + ": " + getPrice();
+        return getName() + ": " + price;
     }
 }
-

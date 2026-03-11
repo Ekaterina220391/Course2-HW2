@@ -1,16 +1,17 @@
 package org.skypro.skyshop.product;
 
 
-public class FixPriceProduct extends Product {
-    private static final int FIXED_PRICE = 150;
+ class FixedPriceProduct extends Product {
+    private final int price;
 
-    public FixPriceProduct(String name) {
+    public FixedPriceProduct(String name, int price) {
         super(name);
+        this.price = price;
     }
 
     @Override
     public int getPrice() {
-        return FIXED_PRICE;
+        return price;
     }
 
     @Override
@@ -20,6 +21,6 @@ public class FixPriceProduct extends Product {
 
     @Override
     public String toString() {
-        return getName() + ": Фиксированная цена " + FIXED_PRICE;
+        return "Абонемент: Фиксированная цена " + price;
     }
 }
