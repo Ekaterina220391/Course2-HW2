@@ -1,9 +1,9 @@
 package org.skypro.skyshop.product;
-import org.skypro.skyshop.product.*;
+import org.skypro.skyshop.product.ProductBasket;
 import java.util.List;
-import java.util.ArrayList;
-import java.util.Iterator;
-
+ import org.skypro.skyshop.product.SimpleProduct;
+ import org.skypro.skyshop.product.DiscountProduct;
+import org.skypro.skyshop.product.FixedPriceProduct;
 public class App {
     public static void main(String[] args) {
         ProductBasket basket = new ProductBasket();
